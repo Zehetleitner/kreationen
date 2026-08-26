@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* Türkisgrüne Markenfarben. Die Variablen-/Klassennamen (blush/mint/
+     butter) sind aus der ersten Fassung übrig geblieben, tragen jetzt aber
+     die Türkis-Palette – so mussten keine Tailwind-Klassen in den
+     Komponenten umbenannt werden. */
+  --color-cream: #faf7f2;
+  --color-card: #ffffff;
+  --color-ink: #23312e;
+  --color-ink-soft: #5c6f6c;
+  --color-ink-faint: #9bb0ac;
+  --color-border: #dbe9e6;
+  --color-blush: #1a9c8e;
+  --color-blush-dark: #147a70;
+  --color-mint: #7fd9cb;
+  --color-mint-dark: #3f9c8d;
+  --color-butter: #f6d186;
+  --color-butter-dark: #b5811a;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-card: var(--color-card);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-border: var(--color-border);
+  --color-blush: var(--color-blush);
+  --color-blush-dark: var(--color-blush-dark);
+  --color-mint: var(--color-mint);
+  --color-mint-dark: var(--color-mint-dark);
+  --color-butter: var(--color-butter);
+  --color-butter-dark: var(--color-butter-dark);
+  --font-heading: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading), "Segoe UI", sans-serif;
+}
+
+.stitch-divider {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-blush) 0,
+    var(--color-blush) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  opacity: 0.55;
+}
+
+.card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(63, 51, 47, 0.18);
+}
+
+@keyframes pop-heart {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  60% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-pop {
+  animation: pop-heart 0.4s ease;
+}
